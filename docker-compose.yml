@@ -1,0 +1,20 @@
+version: '3.8' # Phiên bản cú pháp của Compose
+
+services:
+  db-postgres: # Tên của service (bạn có thể đặt tùy ý)
+    image: postgres:18 # Image sẽ được kéo về từ Docker Hub
+    container_name: my_postgres_db # Tên hiển thị của container
+    restart: always # Tự động khởi động lại nếu bị lỗi hoặc khởi động lại máy
+    ports:
+      - "5433:5432" # Map port 5432 của máy host vào port 5432 của container
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=project1
+      - POSTGRES_DB=SchoolarShipManager
+      - TZ=Asia/Ho_Chi_Minh
+      - PGTZ=Asia/Ho_Chi_Minh
+    volumes:
+      - pgdata:/var/lib/postgresql/data # Lưu trữ dữ liệu để không bị mất khi xóa container
+
+volumes:
+  pgdata: # Khai báo volume để lưu data cố định
